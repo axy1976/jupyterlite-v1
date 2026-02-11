@@ -109,8 +109,11 @@ def build():
         print("[ok] Build complete")
 
         # Auto-patch kernel to pre-install piplite packages on startup
-        from patch_kernel import patch as patch_kernel
-        patch_kernel()
+        patch_script = ROOT / "scripts" / "patch_kernel.py"
+        if patch_script.exists():
+            subprocess.run([sys.executable, str(patch_script)], cwd=ROOT, check=True)
+        else:
+            print(f"[warn] Kernel patch script not found: {patch_script}")
 
         return True
     except subprocess.CalledProcessError as e:
